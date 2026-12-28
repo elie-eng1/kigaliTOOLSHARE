@@ -1,0 +1,86 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolShare | Share Tools, Save More</title>
+
+    <link rel="stylesheet" href="{% static 'tools/css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">ToolShare</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#tools">Browse Tools</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Share Tools. Save Money.</h2>
+        <p>Find the equipment you need or share tools with your community.</p>
+
+        <a href="#tools" class="browse-button">Explore Tools</a>
+    </section>
+
+    <main class="container" id="tools">
+
+        <h2 class="section-title">Available Tools</h2>
+
+        <div class="tool-grid">
+
+            {% for tool in tools %}
+
+                <article class="tool-card">
+
+                    <div class="tool-placeholder">
+                        <span>🔧</span>
+                    </div>
+
+                    <div class="tool-info">
+
+                        <h3>{{ tool.title }}</h3>
+
+                        <p>
+                            Category: {{ tool.category.name }}
+                        </p>
+
+                        <p>
+                            Location: {{ tool.location }}
+                        </p>
+
+                        <p>
+                            Owner: {{ tool.owner.username }}
+                        </p>
+
+                        <span class="listing-type">
+                            {{ tool.get_listing_type_display }}
+                        </span>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p>No tools are currently available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ToolShare. Share tools, build community.</p>
+    </footer>
+
+</body>
+</html>

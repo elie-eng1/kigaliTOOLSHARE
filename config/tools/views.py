@@ -1,3 +1,15 @@
 from django.shortcuts import render
+from .models import Tool
 
-# Create your views here.
+
+def home(request):
+    tools = Tool.objects.filter(
+        status='active',
+        is_available=True
+    ).select_related('owner', 'category')
+
+    context = {
+        'tools': tools
+    }
+
+    return render(request, 'tools/home.html', context)
