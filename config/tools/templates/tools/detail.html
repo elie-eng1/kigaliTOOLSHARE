@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tool.title }} | ToolShare</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tools/css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">ToolShare</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#tools">Browse Tools</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <a href="/" class="back-link">← Back to tools</a>
+
+        <article class="detail-card">
+
+            {% with images=tool.images.all %}
+                {% if images %}
+                    <img
+                        src="{{ images.0.image.url }}"
+                        alt="{{ tool.title }}"
+                        class="detail-image"
+                    >
+                {% else %}
+                    <div class="tool-placeholder">
+                        🔧
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="detail-info">
+
+                <h2>{{ tool.title }}</h2>
+
+                <p><strong>Category:</strong> {{ tool.category.name }}</p>
+
+                <p><strong>Description:</strong> {{ tool.description }}</p>
+
+                <p><strong>Location:</strong> {{ tool.location }}</p>
+
+                <p><strong>Owner:</strong> {{ tool.owner.username }}</p>
+
+                <p>
+                    <strong>Listing type:</strong>
+                    {{ tool.get_listing_type_display }}
+                </p>
+
+                {% if tool.listing_type == 'paid_rental' %}
+                    <p class="tool-price">
+                        Rental price: {{ tool.rental_price }} RWF
+                    </p>
+                {% elif tool.listing_type == 'sale' %}
+                    <p class="tool-price">
+                        Sale price: {{ tool.sale_price }} RWF
+                    </p>
+                {% else %}
+                    <p class="tool-price">No charge</p>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ToolShare. Share tools, build community.</p>
+    </footer>
+
+</body>
+</html>

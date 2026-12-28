@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Tool | ToolShare</title>
+    <link rel="stylesheet" href="{% static 'tools/css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">ToolShare</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#form">Add Tool</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="form-card" id="form">
+            <h2>Share Your Tool</h2>
+            <p>Provide information about the tool you want to share.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+                <div class="form-group">
+    <label for="tool-image">Tool Image:</label>
+    <input
+        type="file"
+        name="image"
+        id="tool-image"
+        accept="image/*"
+    >
+</div>
+
+                <button type="submit" class="browse-button">
+                    Publish Tool
+                </button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,14 +1,18 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-
-from tools.views import home
+from tools.views import home, tool_detail
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
+    path('tools/', include('tools.urls')),
+    path('tools/<int:tool_id>/', tool_detail, name='tool_detail'),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('accounts.urls')),
+    
 ]
 
 

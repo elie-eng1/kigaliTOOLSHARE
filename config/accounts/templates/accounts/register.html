@@ -1,0 +1,51 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ToolShare</title>
+
+    <link rel="stylesheet" href="{% static 'tools/css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">ToolShare</h1>
+        <nav>
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="form-card">
+
+            <h2>Create Your ToolShare Account</h2>
+
+            <p>Join ToolShare and start sharing equipment.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="browse-button">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

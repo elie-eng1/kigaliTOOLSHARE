@@ -17,10 +17,23 @@
         <h1 class="logo">ToolShare</h1>
 
         <nav>
-            <a href="/">Home</a>
-            <a href="#tools">Browse Tools</a>
-            <a href="/admin/">Admin</a>
-        </nav>
+    <a href="/">Home</a>
+    <a href="#tools">Browse Tools</a>
+{% if user.is_authenticated %}
+    <a href="{% url 'add_tool' %}">Add Tool</a>
+{% endif %}
+    {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}</span>
+
+        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
     </header>
 
     <section class="hero">
@@ -40,9 +53,19 @@
 
                 <article class="tool-card">
 
-                    <div class="tool-placeholder">
-                        <span>🔧</span>
-                    </div>
+                    {% with images=tool.images.all %}
+    {% if images %}
+        <img
+            src="{{ images.0.image.url }}"
+            alt="{{ tool.title }}"
+            class="tool-image"
+        >
+    {% else %}
+        <div class="tool-placeholder">
+            <span>🔧</span>
+        </div>
+    {% endif %}
+{% endwith %}
 
                     <div class="tool-info">
 
@@ -65,7 +88,9 @@
                         </span>
 
                     </div>
-
+<a href="{% url 'tool_detail' tool.id %}" class="details-button">
+    View Details
+</a>
                 </article>
 
             {% empty %}
