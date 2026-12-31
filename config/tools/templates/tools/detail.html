@@ -27,19 +27,24 @@
 
         <article class="detail-card">
 
-            {% with images=tool.images.all %}
-                {% if images %}
-                    <img
-                        src="{{ images.0.image.url }}"
-                        alt="{{ tool.title }}"
-                        class="detail-image"
-                    >
-                {% else %}
-                    <div class="tool-placeholder">
-                        🔧
-                    </div>
-                {% endif %}
-            {% endwith %}
+         
+    <div class="detail-images">
+    {% with images=tool.images.all %}
+        {% if images %}
+            {% for tool_image in images %}
+                <img
+                    src="{{ tool_image.image.url }}"
+                    alt="{{ tool.title }}"
+                    class="detail-image"
+                >
+            {% endfor %}
+        {% else %}
+            <div class="tool-placeholder">
+                🔧
+            </div>
+        {% endif %}
+    {% endwith %}
+</div>  
 
             <div class="detail-info">
 

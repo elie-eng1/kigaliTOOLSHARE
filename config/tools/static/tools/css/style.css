@@ -263,3 +263,18 @@ footer {
     background-color: white;
     border-radius: 8px;
 }
+.home-tool-images {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 5px;
+}
+
+.home-tool-images .tool-image {
+    min-width: 180px;
+    width: 180px;
+    height: 150px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 8px;
+}

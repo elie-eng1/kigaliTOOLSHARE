@@ -46,26 +46,96 @@
     <main class="container" id="tools">
 
         <h2 class="section-title">Available Tools</h2>
+<form method="GET" action="{% url 'home' %}" class="search-form">
 
+    <!-- Tool title -->
+    <input
+        type="text"
+        name="search"
+        placeholder="Search for a tool..."
+        value="{{ search_query }}"
+    >
+
+    <!-- Location -->
+    <input
+        type="text"
+        name="location"
+        placeholder="Enter location..."
+        value="{{ location_query }}"
+    >
+
+    <!-- Category -->
+    <select name="category">
+        <option value="">All Categories</option>
+
+        {% for category in categories %}
+            <option
+                value="{{ category.id }}"
+                {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+            >
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <!-- Listing type -->
+    <select name="listing_type">
+        <option value="">All Listing Types</option>
+        <option value="free_borrowing" {% if listing_type == 'free_borrowing' %}selected{% endif %}>Free Borrowing</option>
+        <option value="paid_rental" {% if listing_type == 'paid_rental' %}selected{% endif %}>Paid Rental</option>
+        <option value="sale" {% if listing_type == 'sale' %}selected{% endif %}>For Sale</option>
+        <option value="donation" {% if listing_type == 'donation' %}selected{% endif %}>Donation</option>
+    </select>
+
+    <!-- Minimum price -->
+    <input
+        type="number"
+        name="min_price"
+        placeholder="Minimum price (RWF)"
+        min="0"
+        value="{{ min_price }}"
+    >
+
+    <!-- Maximum price -->
+    <input
+        type="number"
+        name="max_price"
+        placeholder="Maximum price (RWF)"
+        min="0"
+        value="{{ max_price }}"
+    >
+    {% if price_error %}
+    <p class="error-message">{{ price_error }}</p>
+{% endif %}
+
+    <button type="submit">Search Tools</button>
+
+    <a href="{% url 'home' %}">Clear Filters</a>
+
+</form>
         <div class="tool-grid">
 
             {% for tool in tools %}
 
                 <article class="tool-card">
 
-                    {% with images=tool.images.all %}
-    {% if images %}
-        <img
-            src="{{ images.0.image.url }}"
-            alt="{{ tool.title }}"
-            class="tool-image"
-        >
-    {% else %}
-        <div class="tool-placeholder">
-            <span>🔧</span>
-        </div>
-    {% endif %}
-{% endwith %}
+                    <div class="home-tool-images">
+    {% with images=tool.images.all %}
+        {% if images %}
+            {% for tool_image in images %}
+                <img
+                    src="{{ tool_image.image.url }}"
+                    alt="{{ tool.title }}"
+                    class="tool-image"
+                >
+            {% endfor %}
+        {% else %}
+            <div class="tool-placeholder">
+                <span>🔧</span>
+            </div>
+        {% endif %}
+    {% endwith %}
+</div>
 
                     <div class="tool-info">
 
